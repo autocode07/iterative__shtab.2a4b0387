@@ -413,55 +413,7 @@ def complete_zsh(parser, root_prefix=None, preamble="", choice_functions=None):
         )
 
     for sub in parser._get_positional_actions():
-        if not sub.choices or not isinstance(sub.choices, dict):
-            # positional argument
-            opt = sub
-            if opt.help != SUPPRESS:
-                root_arguments.append(format_positional(opt))
-        else:  # subparser
-            log.debug("choices:{}:{}".format(root_prefix, sorted(sub.choices)))
-            for cmd, subparser in sub.choices.items():
-                if not subparser.add_help:
-                    log.debug("skip:subcommand:%s", cmd)
-                    continue
-                log.debug("subcommand:%s", cmd)
-
-                # optionals
-                arguments = [
-                    format_optional(opt)
-                    for opt in subparser._get_optional_actions()
-                    if opt.help != SUPPRESS
-                ]
-
-                # subcommand positionals
-                subsubs = sum(
-                    (
-                        list(opt.choices)
-                        for opt in subparser._get_positional_actions()
-                        if isinstance(opt.choices, dict)
-                    ),
-                    [],
-                )
-                if subsubs:
-                    arguments.append(
-                        '"1:Sub command:({})"'.format(" ".join(subsubs))
-                    )
-
-                # positionals
-                arguments.extend(
-                    format_positional(opt)
-                    for opt in subparser._get_positional_actions()
-                    if not isinstance(opt.choices, dict)
-                    if opt.help != SUPPRESS
-                )
-
-                subcommands[cmd] = {
-                    "help": (subparser.description or "")
-                    .strip()
-                    .split("\n")[0],
-                    "arguments": arguments,
-                }
-                log.debug("subcommands:%s:%s", cmd, subcommands[cmd])
+        pass
 
     log.debug("subcommands:%s:%s", root_prefix, sorted(subcommands))
 
