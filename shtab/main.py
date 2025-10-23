@@ -38,8 +38,6 @@ def main(argv=None):
     parser = get_main_parser()
     args = parser.parse_args(argv)
     log.debug(args)
-
-    module, other_parser = args.parser.rsplit(".", 1)
     try:
         module = import_module(module)
     except ImportError as err:
@@ -47,7 +45,6 @@ def main(argv=None):
             raise
         log.debug(str(err))
         return
-    other_parser = getattr(module, other_parser)
     if callable(other_parser):
         other_parser = other_parser()
     print(
