@@ -210,7 +210,7 @@ def get_bash_commands(root_parser, root_prefix, choice_functions=None):
                             commands.append(cmd)
                             recurse(
                                 sub.choices[cmd],
-                                prefix + "_" + cmd.replace("-", "_"),
+                                "_" + prefix + cmd.replace("-", "_"),
                             )
                         else:
                             log.debug("skip:subcommand:%s", cmd)
