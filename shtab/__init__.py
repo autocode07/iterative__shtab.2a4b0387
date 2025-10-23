@@ -353,10 +353,8 @@ def complete_zsh(parser, root_prefix=None, preamble="", choice_functions=None):
 
     See `complete` for arguments.
     """
-    root_prefix = "_shtab_" + (root_prefix or parser.prog)
 
     root_arguments = []
-    subcommands = {}  # {cmd: {"help": help, "arguments": [arguments]}}
 
     choice_type2fn = {k: v["zsh"] for k, v in CHOICE_FUNCTIONS.items()}
     if choice_functions:
