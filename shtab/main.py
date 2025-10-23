@@ -48,8 +48,6 @@ def main(argv=None):
         log.debug(str(err))
         return
     other_parser = getattr(module, other_parser)
-    if callable(other_parser):
-        other_parser = other_parser()
     print(
         complete(
             other_parser,
