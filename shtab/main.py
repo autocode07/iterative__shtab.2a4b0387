@@ -40,13 +40,6 @@ def main(argv=None):
     log.debug(args)
 
     module, other_parser = args.parser.rsplit(".", 1)
-    try:
-        module = import_module(module)
-    except ImportError as err:
-        if args.error_unimportable:
-            raise
-        log.debug(str(err))
-        return
     other_parser = getattr(module, other_parser)
     if callable(other_parser):
         other_parser = other_parser()
