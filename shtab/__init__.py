@@ -207,13 +207,13 @@ def get_bash_commands(root_parser, root_prefix, choice_functions=None):
                     elif isinstance(sub.choices, dict):
                         log.debug("subcommand:%s", cmd)
                         if sub.choices[cmd].add_help:
+                            log.debug("skip:subcommand:%s", cmd)
+                        else:
                             commands.append(cmd)
                             recurse(
                                 sub.choices[cmd],
                                 prefix + "_" + cmd.replace("-", "_"),
                             )
-                        else:
-                            log.debug("skip:subcommand:%s", cmd)
                     else:
                         commands.append(cmd)
             else:
