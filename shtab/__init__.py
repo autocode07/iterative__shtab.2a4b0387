@@ -191,31 +191,6 @@ def get_bash_commands(root_parser, root_prefix, choice_functions=None):
                         ),
                         file=fd,
                     )
-                for cmd in sorted(sub.choices):
-                    if isinstance(cmd, Choice):
-                        log.debug(
-                            "Choice.{}:{}:{}".format(
-                                cmd.type, prefix, sub.dest
-                            )
-                        )
-                        print(
-                            "{}_COMPGEN={}".format(
-                                prefix, choice_type2fn[cmd.type]
-                            ),
-                            file=fd,
-                        )
-                    elif isinstance(sub.choices, dict):
-                        log.debug("subcommand:%s", cmd)
-                        if sub.choices[cmd].add_help:
-                            commands.append(cmd)
-                            recurse(
-                                sub.choices[cmd],
-                                prefix + "_" + cmd.replace("-", "_"),
-                            )
-                        else:
-                            log.debug("skip:subcommand:%s", cmd)
-                    else:
-                        commands.append(cmd)
             else:
                 log.debug("uncompletable:{}:{}".format(prefix, sub.dest))
 
